@@ -1,0 +1,8 @@
+.DS_Store
+*.swp
+*.swo
+*~
+.vscode/
+RecordPlayTest/
+arduino_echo.ino
+AtomEchoVoiceMonitor.ino
