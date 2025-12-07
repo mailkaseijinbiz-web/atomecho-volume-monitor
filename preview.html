@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atom Echo ボリュームモニター (プレビュー)</title>
+    <style>
+        body { font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #111; color: #eee; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; }
+        h1 { font-weight: 300; margin-bottom: 40px; }
+        .gauge-container { width: 300px; height: 300px; position: relative; display: flex; align-items: center; justify-content: center; }
+        .circle-bg { position: absolute; width: 100%; height: 100%; border-radius: 50%; border: 10px solid #333; box-sizing: border-box; }
+        .value-text { z-index: 10; font-size: 3rem; font-weight: bold; }
+        .mic-icon { margin-top: 20px; width: 24px; height: 24px; fill: #666; }
+        .status { margin-top: 20px; font-size: 0.8rem; color: #888; }
+        
+        /* Dynamic Ring */
+        .ring {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 280px; height: 280px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0,255,128,0.2) 0%, rgba(0,0,0,0) 70%);
+            opacity: 0;
+            transition: width 0.1s ease, height 0.1s ease, opacity 0.1s;
+        }
+    </style>
+</head>
+<body>
+    <h1>ボリュームモニター (プレビュー)</h1>
+    
+    <div class="gauge-container">
+        <div class="circle-bg"></div>
+        <div class="ring" id="ring"></div>
+        <div class="value-text" id="volume">0</div>
+    </div>
+    <div class="mic-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.66 9 5v6c0 1.66 1.34 3 3 3z"/><path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>
+    </div>
+    <div class="status" id="status">デモモード: 数値はランダムに変化します</div>
+
+    <script>
+        const volumeEl = document.getElementById('volume');
+        const ringEl = document.getElementById('ring');
+        
+        // Simulation loop
+        setInterval(() => {
+            // Random simulation of volume
+            const vol = Math.floor(Math.random() * 60); 
+            volumeEl.innerText = vol;
+            
+            // Visual updates
+            const scale = 1 + (vol / 50); 
+            const opacity = Math.min(vol / 40, 1);
+            ringEl.style.width = (280 * scale) + 'px';
+            ringEl.style.height = (280 * scale) + 'px';
+            ringEl.style.opacity = opacity;
+            ringEl.style.background = `radial-gradient(circle, hsl(${120 - vol}, 100%, 50%, 0.4) 0%, rgba(0,0,0,0) 70%)`;
+        }, 200);
+    </script>
+</body>
+</html>
